@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+SOURCE=/var/lib/taskboard-nginx/incoming/taskboard.conf
+TARGET=/etc/nginx/sites-available/taskboard.conf
+exec 9>/run/lock/taskboard-nginx-deploy.lock
+flock -n 9 || { echo "Deployment already running"; exit 1; }
+[[ -f "$SOURCE" && ! -L "$SOURCE" ]] || exit 1
+[[ -f "$TARGET" && ! -L "$TARGET" ]] || exit 1
+BACKUP=$(mktemp /etc/nginx/sites-available/.taskboard.XXXXXX)
+trap 'rm -f "$BACKUP"' EXIT
+cp -p "$TARGET" "$BACKUP"
+if cmp -s "$SOURCE" "$TARGET"; then
+  echo "Configuration unchanged"; exit 0
+fi
+install -m 644 "$SOURCE" "$TARGET"
+if ! nginx -t; then
+  cp -p "$BACKUP" "$TARGET"
+  echo "Invalid configuration: restored previous file"
+  exit 1
+fi
+if ! systemctl reload nginx; then
+  cp -p "$BACKUP" "$TARGET"
+  systemctl reload nginx || true
+  echo "Reload failed: restored previous file"
+  exit 1
+fi
+echo "Deployment successful"

@@ -1,0 +1,12 @@
+[Unit]
+Description=TaskBoard FastAPI application
+After=network.target postgresql.service
+
+[Service]
+User=gulzhan
+WorkingDirectory=/home/gulzhan/taskboard
+ExecStart=/home/gulzhan/taskboard/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
