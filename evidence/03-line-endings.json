@@ -1,0 +1,56 @@
+{
+  "id": 47694457369,
+  "title": "configured automated nginx deployment",
+  "event": "push",
+  "commit": "5c1dfe9afbc02ecf38fd225a136c64c40ac4fdd2",
+  "status": "completed",
+  "conclusion": "failure",
+  "attempt": 2,
+  "url": "https://github.com/Gulzhan000/actions/actions/runs/47694457369",
+  "jobs": [
+    {
+      "id": 147330587254,
+      "name": "deploy",
+      "runner": "ubuntu_devops",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Stage configuration",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Deploy configuration",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Verify Nginx",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ]
+}

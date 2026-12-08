@@ -1,0 +1,56 @@
+{
+  "id": 48024302552,
+  "title": "restored valid nginx configuration",
+  "event": "push",
+  "commit": "f41fa728807c3d0a3140a5c4384a63ff78ab134a",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/Gulzhan000/actions/actions/runs/48024302552",
+  "jobs": [
+    {
+      "id": 147332953118,
+      "name": "deploy",
+      "runner": "ubuntu_devops",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Stage configuration",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Deploy configuration",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify Nginx",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ]
+}

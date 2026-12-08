@@ -1,0 +1,8 @@
+* text=auto
+*.conf text eol=lf
+*.yml text eol=lf
+*.service text eol=lf
+*.sudoers text eol=lf
+server/deploy-taskboard-nginx text eol=lf
+*.docx binary
+*.png binary

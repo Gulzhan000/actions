@@ -1,0 +1,32 @@
+$ curl -i http://localhost:8084/version
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 08 Dec 2026 08:57:42 GMT
+Content-Type: text/plain
+Content-Length: 26
+Connection: keep-alive
+X-Deployment: GitHub-Actions
+
+TaskBoard Nginx Config v2
+$ curl -i http://localhost:8084/nginx-status
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 08 Dec 2026 08:57:42 GMT
+Content-Type: text/plain
+Content-Length: 42
+Connection: keep-alive
+X-Deployment: GitHub-Actions
+
+Nginx configuration deployed successfully
+$ curl -i http://localhost:8084/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 08 Dec 2026 08:57:42 GMT
+Content-Type: application/json
+Content-Length: 37
+Connection: keep-alive
+X-Deployment: GitHub-Actions
+
+{"status":"ok","service":"TaskBoard"}
+$ curl TaskBoard (status)
+200

@@ -1,0 +1,32 @@
+$ systemctl is-active nginx taskboard
+active
+active
+$ nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+$ curl -i http://127.0.0.1/nginx-status
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 08 Dec 2026 08:54:27 GMT
+Content-Type: text/plain
+Content-Length: 42
+Connection: keep-alive
+X-Deployment: GitHub-Actions
+
+Nginx configuration deployed successfully
+$ curl http://127.0.0.1/api/health
+{"status":"ok","service":"TaskBoard"}
+$ curl http://127.0.0.1/ (status)
+200
+$ id github-runner
+uid=1002(github-runner) gid=1002(github-runner) groups=1002(github-runner)
+$ sudo -l -U github-runner
+User github-runner may run the following commands on ubuntu:
+    (root) NOPASSWD: /usr/local/sbin/deploy-taskboard-nginx
+$ stat deployment paths
+root:root 750 /usr/local/sbin/deploy-taskboard-nginx
+github-runner:github-runner 750 /var/lib/taskboard-nginx/incoming
+$ visudo -cf /etc/sudoers.d/taskboard-nginx
+/etc/sudoers.d/taskboard-nginx: parsed OK
+$ sha256sum /etc/nginx/sites-available/taskboard.conf
+b05036cccec058bd01be2fecd95073b7cae56204d18a09c9ee052f3795c5e8ff  /etc/nginx/sites-available/taskboard.conf

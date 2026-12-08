@@ -1,0 +1,56 @@
+{
+  "id": 48024459887,
+  "title": "added nginx config version endpoint",
+  "event": "push",
+  "commit": "95925f7b9444d6aedc3f33e1e074e7daa3fdb65f",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/Gulzhan000/actions/actions/runs/48024459887",
+  "jobs": [
+    {
+      "id": 147333496179,
+      "name": "deploy",
+      "runner": "ubuntu_devops",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Stage configuration",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Deploy configuration",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify Nginx",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+﻿2026-12-08T08:56:10.8430536Z Current runner version: '2.338.2'
+2026-12-08T08:56:10.8458665Z Runner name: 'ubuntu_devops'
+2026-12-08T08:56:10.8460614Z Runner group name: 'Default'
+2026-12-08T08:56:10.8462714Z Machine name: 'ubuntu'
+2026-12-08T08:56:10.8474007Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T08:56:10.8479997Z Contents: read
+2026-12-08T08:56:10.8484009Z Metadata: read
+2026-12-08T08:56:10.8488557Z ##[endgroup]
+2026-12-08T08:56:10.8494484Z Secret source: Actions
+2026-12-08T08:56:10.8495821Z Cache mode: write
+2026-12-08T08:56:10.8497140Z Prepare workflow directory
+2026-12-08T08:56:10.9524454Z Prepare all required actions
+2026-12-08T08:56:10.9710420Z Getting action download info
+2026-12-08T08:56:11.9699820Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T08:56:13.5670923Z Complete job name: deploy
+2026-12-08T08:56:13.7541828Z ##[group]Run actions/checkout@v4
+2026-12-08T08:56:13.7543793Z with:
+2026-12-08T08:56:13.7546077Z   repository: Gulzhan000/actions
+2026-12-08T08:56:13.7559952Z   token: ***
+2026-12-08T08:56:13.7561122Z   ssh-strict: true
+2026-12-08T08:56:13.7562318Z   ssh-user: git
+2026-12-08T08:56:13.7564310Z   persist-credentials: true
+2026-12-08T08:56:13.7565724Z   clean: true
+2026-12-08T08:56:13.7566945Z   sparse-checkout-cone-mode: true
+2026-12-08T08:56:13.7568399Z   fetch-depth: 1
+2026-12-08T08:56:13.7569593Z   fetch-tags: false
+2026-12-08T08:56:13.7570813Z   show-progress: true
+2026-12-08T08:56:13.7572058Z   lfs: false
+2026-12-08T08:56:13.7573208Z   submodules: false
+2026-12-08T08:56:13.7574680Z   set-safe-directory: true
+2026-12-08T08:56:13.7576084Z   allow-unsafe-pr-checkout: false
+2026-12-08T08:56:13.7578062Z ##[endgroup]
+2026-12-08T08:56:14.2000417Z Syncing repository: Gulzhan000/actions
+2026-12-08T08:56:14.2007497Z ##[group]Getting Git version info
+2026-12-08T08:56:14.2012327Z Working directory is '/home/github-runner/actions-runner/_work/actions/actions'
+2026-12-08T08:56:14.2018117Z [command]/usr/bin/git version
+2026-12-08T08:56:14.2020586Z git version 2.53.0
+2026-12-08T08:56:14.2028473Z ##[endgroup]
+2026-12-08T08:56:14.2043037Z Temporarily overriding HOME='/home/github-runner/actions-runner/_work/_temp/18c072c0-28e6-437a-bfbb-6ba940d3a964' before making global git config changes
+2026-12-08T08:56:14.2051348Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T08:56:14.2058006Z [command]/usr/bin/git config --global --add safe.directory /home/github-runner/actions-runner/_work/actions/actions
+2026-12-08T08:56:14.2066670Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-08T08:56:14.2070754Z https://github.com/Gulzhan000/actions
+2026-12-08T08:56:14.2077204Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-08T08:56:14.2079931Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-08T08:56:14.2082257Z refs/heads/main
+2026-12-08T08:56:14.2085320Z [command]/usr/bin/git checkout --detach
+2026-12-08T08:56:14.2087176Z HEAD is now at 7c42e21 tested invalid nginx configuration
+2026-12-08T08:56:14.2096654Z [command]/usr/bin/git branch --delete --force main
+2026-12-08T08:56:14.2098467Z Deleted branch main (was 7c42e21).
+2026-12-08T08:56:14.2110806Z ##[endgroup]
+2026-12-08T08:56:14.2112812Z [command]/usr/bin/git submodule status
+2026-12-08T08:56:14.7370502Z ##[group]Cleaning the repository
+2026-12-08T08:56:14.7659585Z [command]/usr/bin/git clean -ffdx
+2026-12-08T08:56:14.7664896Z [command]/usr/bin/git reset --hard HEAD
+2026-12-08T08:56:14.7667793Z HEAD is now at 7c42e21 tested invalid nginx configuration
+2026-12-08T08:56:14.7671506Z ##[endgroup]
+2026-12-08T08:56:14.7673272Z ##[group]Disabling automatic garbage collection
+2026-12-08T08:56:14.7675029Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T08:56:14.7678342Z ##[endgroup]
+2026-12-08T08:56:14.7680437Z ##[group]Setting up auth
+2026-12-08T08:56:14.7682391Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T08:56:14.7688293Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T08:56:14.7709477Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T08:56:14.7725424Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T08:56:14.7736201Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T08:56:14.7744292Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T08:56:14.7768295Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T08:56:14.7776790Z ##[endgroup]
+2026-12-08T08:56:14.7779010Z ##[group]Fetching the repository
+2026-12-08T08:56:14.7856057Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f41fa728807c3d0a3140a5c4384a63ff78ab134a:refs/remotes/origin/main
+2026-12-08T08:56:15.7468463Z From https://github.com/Gulzhan000/actions
+2026-12-08T08:56:15.7479340Z  + 7c42e21...f41fa72 f41fa728807c3d0a3140a5c4384a63ff78ab134a -> origin/main  (forced update)
+2026-12-08T08:56:15.7616648Z ##[endgroup]
+2026-12-08T08:56:15.7623426Z ##[group]Determining the checkout info
+2026-12-08T08:56:15.7625174Z ##[endgroup]
+2026-12-08T08:56:15.7626989Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T08:56:15.7791551Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T08:56:15.7912081Z ##[group]Checking out the ref
+2026-12-08T08:56:15.7920385Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-08T08:56:15.8035536Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-08T08:56:15.8104547Z any of your branches:
+2026-12-08T08:56:15.8117293Z 
+2026-12-08T08:56:15.8118297Z   7c42e21 tested invalid nginx configuration
+2026-12-08T08:56:15.8127435Z 
+2026-12-08T08:56:15.8128479Z If you want to keep it by creating a new branch, this may be a good time
+2026-12-08T08:56:15.8142347Z to do so with:
+2026-12-08T08:56:15.8145026Z 
+2026-12-08T08:56:15.8145950Z  git branch <new-branch-name> 7c42e21
+2026-12-08T08:56:15.8149333Z 
+2026-12-08T08:56:15.8150156Z Switched to a new branch 'main'
+2026-12-08T08:56:15.8151011Z branch 'main' set up to track 'origin/main'.
+2026-12-08T08:56:15.8153220Z ##[endgroup]
+2026-12-08T08:56:15.8272386Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T08:56:15.8392778Z f41fa728807c3d0a3140a5c4384a63ff78ab134a
+2026-12-08T08:56:15.9089266Z ##[group]Run install -m 644 nginx/taskboard.conf \
+2026-12-08T08:56:15.9089968Z [36;1minstall -m 644 nginx/taskboard.conf \[0m
+2026-12-08T08:56:15.9090521Z [36;1m  /var/lib/taskboard-nginx/incoming/taskboard.conf[0m
+2026-12-08T08:56:15.9133652Z shell: /usr/bin/bash -e {0}
+2026-12-08T08:56:15.9134195Z ##[endgroup]
+2026-12-08T08:56:15.9718689Z ##[group]Run sudo -n /usr/local/sbin/deploy-taskboard-nginx
+2026-12-08T08:56:15.9719367Z [36;1msudo -n /usr/local/sbin/deploy-taskboard-nginx[0m
+2026-12-08T08:56:15.9743760Z shell: /usr/bin/bash -e {0}
+2026-12-08T08:56:15.9744166Z ##[endgroup]
+2026-12-08T08:56:16.0574308Z Configuration unchanged
+2026-12-08T08:56:16.0833824Z ##[group]Run curl --fail --silent --show-error --max-time 10 \
+2026-12-08T08:56:16.0834665Z [36;1mcurl --fail --silent --show-error --max-time 10 \[0m
+2026-12-08T08:56:16.0835212Z [36;1m  http://127.0.0.1/nginx-status[0m
+2026-12-08T08:56:16.0857236Z shell: /usr/bin/bash -e {0}
+2026-12-08T08:56:16.0857635Z ##[endgroup]
+2026-12-08T08:56:16.1135074Z Nginx configuration deployed successfully
+2026-12-08T08:56:16.1481910Z Post job cleanup.
+2026-12-08T08:56:16.3375377Z [command]/usr/bin/git version
+2026-12-08T08:56:16.3497040Z git version 2.53.0
+2026-12-08T08:56:16.3624059Z Temporarily overriding HOME='/home/github-runner/actions-runner/_work/_temp/23b091af-c3ac-43a1-884c-6d4a53691d05' before making global git config changes
+2026-12-08T08:56:16.3628194Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T08:56:16.3643880Z [command]/usr/bin/git config --global --add safe.directory /home/github-runner/actions-runner/_work/actions/actions
+2026-12-08T08:56:16.3792043Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T08:56:16.3943521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T08:56:16.5040574Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T08:56:16.5147225Z http.https://github.com/.extraheader
+2026-12-08T08:56:16.5203237Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T08:56:16.5393514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T08:56:16.6665652Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T08:56:16.6774802Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T08:56:16.8340863Z Cleaning up orphan processes
+2026-12-08T08:56:16.9066303Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

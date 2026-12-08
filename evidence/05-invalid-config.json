@@ -1,0 +1,56 @@
+{
+  "id": 48024075299,
+  "title": "tested invalid nginx configuration",
+  "event": "push",
+  "commit": "7c42e219ee7a575ad1e3d0664425dc9795f78495",
+  "status": "completed",
+  "conclusion": "failure",
+  "attempt": 1,
+  "url": "https://github.com/Gulzhan000/actions/actions/runs/48024075299",
+  "jobs": [
+    {
+      "id": 147332175574,
+      "name": "deploy",
+      "runner": "ubuntu_devops",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout repository",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Stage configuration",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Deploy configuration",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Verify Nginx",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Post Checkout repository",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ]
+}

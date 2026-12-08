@@ -1,0 +1,26 @@
+active
+active
+nginx version: nginx/1.28.3 (Ubuntu)
+HTTP/1.1 405 Method Not Allowed
+date: Sun, 06 Dec 2026 19:55:13 GMT
+server: uvicorn
+allow: GET
+content-length: 31
+content-type: application/json
+
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Sun, 06 Dec 2026 19:55:14 GMT
+Content-Type: text/plain
+Content-Length: 42
+Connection: keep-alive
+X-Deployment: GitHub-Actions
+
+Nginx configuration deployed successfully
+TaskBoard: 200
+uid=1002(github-runner) gid=1002(github-runner) groups=1002(github-runner)
+User github-runner may run the following commands on ubuntu:
+    (root) NOPASSWD: /usr/local/sbin/deploy-taskboard-nginx
+root:root 750 /usr/local/sbin/deploy-taskboard-nginx
+github-runner:github-runner 750 /var/lib/taskboard-nginx/incoming
+/etc/sudoers.d/taskboard-nginx: parsed OK

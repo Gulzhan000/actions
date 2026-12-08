@@ -1,0 +1,36 @@
+Creating launch runner in /etc/systemd/system/actions.runner.Gulzhan000-actions.ubuntu_devops.service
+Run as user: github-runner
+Run as uid: 1002
+gid: 1002
+Created symlink '/etc/systemd/system/multi-user.target.wants/actions.runner.Gulzhan000-actions.ubuntu_devops.service' → '/etc/systemd/system/actions.runner.Gulzhan000-actions.ubuntu_devops.service'.
+
+/etc/systemd/system/actions.runner.Gulzhan000-actions.ubuntu_devops.service
+● actions.runner.Gulzhan000-actions.ubuntu_devops.service - GitHub Actions Runner (Gulzhan000-actions.ubuntu_devops)
+     Loaded: loaded (/etc/systemd/system/actions.runner.Gulzhan000-actions.ubuntu_devops.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-08 08:51:00 UTC; 24ms ago
+ Invocation: 17e7a8e0e43a432db62d6ec456ea8b18
+   Main PID: 3036 (runsvc.sh)
+      Tasks: 1 (limit: 1703)
+     Memory: 764K (peak: 2.2M)
+        CPU: 13ms
+     CGroup: /system.slice/actions.runner.Gulzhan000-actions.ubuntu_devops.service
+             ├─3036 /bin/bash /home/github-runner/actions-runner/runsvc.sh
+             └─3038 cat .path
+
+Dec 08 08:51:00 ubuntu systemd[1]: Started actions.runner.Gulzhan000-actions.ubuntu_devops.service - GitHub Actions Runner (Gulzhan000-actions.ubuntu_devops).
+
+/etc/systemd/system/actions.runner.Gulzhan000-actions.ubuntu_devops.service
+● actions.runner.Gulzhan000-actions.ubuntu_devops.service - GitHub Actions Runner (Gulzhan000-actions.ubuntu_devops)
+     Loaded: loaded (/etc/systemd/system/actions.runner.Gulzhan000-actions.ubuntu_devops.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-08 08:51:00 UTC; 98ms ago
+ Invocation: 17e7a8e0e43a432db62d6ec456ea8b18
+   Main PID: 3036 (runsvc.sh)
+      Tasks: 8 (limit: 1703)
+     Memory: 9.1M (peak: 9.1M)
+        CPU: 80ms
+     CGroup: /system.slice/actions.runner.Gulzhan000-actions.ubuntu_devops.service
+             ├─3036 /bin/bash /home/github-runner/actions-runner/runsvc.sh
+             └─3039 ./externals/node24/bin/node ./bin/RunnerService.js
+
+Dec 08 08:51:00 ubuntu systemd[1]: Started actions.runner.Gulzhan000-actions.ubuntu_devops.service - GitHub Actions Runner (Gulzhan000-actions.ubuntu_devops).
+Dec 08 08:51:00 ubuntu runsvc.sh[3036]: .path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
